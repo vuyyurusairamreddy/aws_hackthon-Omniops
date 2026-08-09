@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OmniOps Dashboard — Real-time AI Insights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="nav">
+        <a href="#" class="nav-item active" data-view="overview"><span class="nav-icon">⌂</span> Overview</a>
+        <a href="#" class="nav-item" data-view="security"><span class="nav-icon">🛡</span> Security</a>
+        <a href="#" class="nav-item" data-view="cost"><span class="nav-icon">📉</span> Cost Optimization</a>
+        <a href="#" class="nav-item" data-view="dr"><span class="nav-icon">↻</span> Disaster Recovery</a>
+        <a href="#" class="nav-item" data-view="agents"><span class="nav-icon">◆</span> Evidence Log</a>
+        <a href="#" class="nav-item" data-view="insights"><span class="nav-icon">✦</span> Insights</a>
+        <a href="#" class="nav-item" data-view="history"><span class="nav-icon">◷</span> History</a>
+        <a href="#" class="nav-item" data-view="reports"><span class="nav-icon">▤</span> Reports</a>
+        <a href="#" class="nav-item" data-view="settings"><span class="nav-icon">⚙</span> Settings</a>
+      </nav>
+
+      <div class="env-card">
+        <div class="env-title">Environment</div>
+        <div class="env-row"><span>Accounts</span><span id="envAccounts">1</span></div>
+        <div class="env-row"><span>Regions</span><span id="envRegions">1</span></div>
+        <div class="env-row"><span>Agents</span><span id="envServices">3</span></div>
+        <div class="env-updated">
+          <span class="dot-small" id="updatedDot"></span>
+          Last updated<br/><span id="lastUpdated">—</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>OmniOps Dashboard — <span class="accent-purple">Real-time AI Insights</span></h1>
+          <p class="subtitle">Unified Command Center for Autonomous Cloud Governance</p>
+        </div>
+        <div class="brand-block">
+          <div class="brand-mark">OMNI<span class="accent-green">OPS</span></div>
+          <div class="brand-sub">AI Workforce for AWS</div>
+        </div>
+      </header>
+
+      <!-- Overview view -->
+      <div id="overviewView">
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-top">
+          <div class="hero-brand">OMNI<span class="accent-green">OPS</span></div>
+          <div class="hero-tagline">Autonomous Cloud Governance</div>
+        </div>
+        <div class="hero-domains">
+          <span>Security</span><span class="hero-dot">·</span>
+          <span>Cost Optimization</span><span class="hero-dot">·</span>
+          <span>DR Recovery</span><span class="hero-dot">·</span>
+          <span>AI Cost</span>
+        </div>
+        <p class="hero-line">Three agents. One cloud decision.</p>
+        <div class="hero-agents" id="heroAgents">
+          <div class="hero-agent-chip" data-agent="secure_architect">
+            <span class="hero-agent-icon" style="background:rgba(91,140,255,0.15);color:#5b8cff;">🛡</span>
+            <span class="hero-agent-name">Secure Architect</span>
+            <span class="hero-agent-status" data-status="secure_architect">READY</span>
+          </div>
+          <div class="hero-agent-chip" data-agent="accountant">
+            <span class="hero-agent-icon" style="background:rgba(46,230,166,0.15);color:#2ee6a6;">$</span>
+            <span class="hero-agent-name">Accountant</span>
+            <span class="hero-agent-status" data-status="accountant">READY</span>
+          </div>
+          <div class="hero-agent-chip" data-agent="fire_fighter">
+            <span class="hero-agent-icon" style="background:rgba(255,84,112,0.15);color:#ff5470;">🔥</span>
+            <span class="hero-agent-name">Fire Fighter</span>
+            <span class="hero-agent-status" data-status="fire_fighter">READY</span>
+          </div>
+        </div>
+        <button id="analyzeAgentsBtn" class="btn-cta">Analyze All Agents</button>
+      </section>
+      <!-- /Hero -->
+
+      <!-- KPI row -->
+      <section class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-icon icon-blue">🛡</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Config Compliance</div>
+            <div class="kpi-value" id="kpiSecurityScore">—</div>
+            <div class="kpi-sub" id="kpiSecuritySub">Awaiting data</div>
+          </div>
+          <svg class="spark" id="sparkSecurity" viewBox="0 0 100 30" preserveAspectRatio="none"></svg>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon icon-green">$</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Projected Monthly Savings</div>
+            <div class="kpi-value" id="kpiSavings">$0.00</div>
+            <div class="kpi-sub" id="kpiSavingsSub">—</div>
+          </div>
+          <svg class="spark" id="sparkSavings" viewBox="0 0 100 30" preserveAspectRatio="none"></svg>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon icon-orange">◷</div>
+          <div class="kpi-body">
+            <div class="kpi-label">DR Recovery Time</div>
+            <div class="kpi-value" id="kpiRto">—</div>
+            <div class="kpi-sub" id="kpiRtoSub">No FIS run yet</div>
+          </div>
+          <svg class="spark" id="sparkRto" viewBox="0 0 100 30" preserveAspectRatio="none"></svg>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon icon-purple">✦</div>
+          <div class="kpi-body">
+            <div class="kpi-label">AI Workflow Cost</div>
+            <div class="kpi-value" id="kpiAiCost">$0.000000</div>
+            <div class="kpi-sub">Avg. per execution — Low cost</div>
+          </div>
+          <svg class="spark" id="sparkCost" viewBox="0 0 100 30" preserveAspectRatio="none"></svg>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon icon-teal">✓</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Compliance Status</div>
+            <div class="kpi-value" id="kpiCompliance">—</div>
+            <div class="kpi-sub" id="kpiComplianceSub">Awaiting Secure Architect run</div>
+          </div>
+          <svg class="spark" id="sparkCompliance" viewBox="0 0 100 30" preserveAspectRatio="none"></svg>
+        </div>
+      </section>
+
+      <!-- Mid row -->
+      <section class="mid-row">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Cost Savings Trend</h3>
+            <span class="panel-tag">Accountant agent</span>
+          </div>
+          <div class="trend-total" id="trendTotal">$0.00</div>
+          <div class="trend-delta" id="trendDelta">Waiting for decisions…</div>
+          <svg class="trend-chart" id="trendChart" viewBox="0 0 400 140" preserveAspectRatio="none"></svg>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Security Posture Overview</h3>
+          </div>
+          <div class="donut-wrap">
+            <svg class="donut" id="donutChart" viewBox="0 0 120 120"></svg>
+            <div class="donut-center">
+              <div class="donut-pct" id="donutPct">—</div>
+              <div class="donut-label">Secure</div>
+            </div>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+          <div class="checks-row">
+            <div class="checks-item ok"><span id="checksPassed">0</span> Checks Passed</div>
+            <div class="checks-item warn"><span id="checksAttention">0</span> Requires Attention</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Disaster Recovery Summary</h3>
+          </div>
+          <div class="dr-block">
+            <div class="dr-label">Last DR Test</div>
+            <div class="dr-value" id="drLastTest">No experiment run yet</div>
+            <span class="status-chip" id="drStatusChip">—</span>
+          </div>
+          <div class="dr-targets">
+            <div class="dr-target">
+              <div class="dr-target-label">RTO Target</div>
+              <div class="dr-target-value">&lt; 300 sec</div>
+              <div class="dr-target-achieved" id="drRtoAchieved">Achieved: —</div>
+            </div>
+            <div class="dr-target">
+              <div class="dr-target-label">Experiment</div>
+              <div class="dr-target-value" id="drExperimentId">—</div>
+              <div class="dr-target-achieved" id="drInstanceId">—</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lower row -->
+      <section class="lower-row">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Top Recommendations</h3>
+          </div>
+          <div id="recommendationsList" class="list-block">
+            <p class="empty-state">No recommendations yet — run the Accountant agent.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Recent Activity</h3>
+          </div>
+          <div id="activityList" class="list-block">
+            <p class="empty-state">No agent activity yet.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Agent Status</h3>
+            <span class="panel-tag">Click "Evidence Log" in the sidebar for full history</span>
+          </div>
+          <div id="agentStatusList" class="list-block"></div>
+        </div>
+      </section>
+
+      <!-- Bottom stat bar -->
+      <section class="stat-bar" id="statBar"></section>
+      </div>
+      <!-- /Overview view -->
+
+      <!-- Agents detail view -->
+      <div id="agentsView" style="display:none">
+        <p class="agents-view-intro">
+          Every decision below is the <strong>full, unedited JSON response</strong> written by each agent after
+          calling Amazon Bedrock — click any entry to expand it. This is the raw output, not a curated summary.
+        </p>
+        <section class="agents-detail-grid" id="agentsDetailGrid"></section>
+      </div>
+      <!-- /Agents detail view -->
+
+      <!-- Secure Architect workflow view -->
+      <div id="securityView" class="workflow-view" style="display:none">
+        <div class="workflow-head">
+          <div class="workflow-eyebrow" style="color:#5b8cff;">🛡 Secure Architect</div>
+          <h2>Closed-loop AWS security posture</h2>
+          <p>How the compliance-remediation loop actually executed, end to end.</p>
+        </div>
+        <div class="workflow-diagram" id="wfSecureDiagram"></div>
+        <div class="workflow-meta">
+          <span class="wf-badge">Reasoning · Amazon Bedrock</span>
+          <span class="wf-badge">Evidence · DynamoDB OmniOpsReports</span>
+        </div>
+        <div class="workflow-panels">
+          <div class="workflow-panel">
+            <div class="workflow-panel-title">Execution steps</div>
+            <ol class="wf-steps" id="wfSecureSteps"></ol>
+          </div>
+          <div class="workflow-panel workflow-panel-dim">
+            <div class="workflow-panel-title">AWS Config bootstrap order</div>
+            <p class="workflow-panel-note">Handled by a dedicated Lambda-backed CloudFormation custom resource.</p>
+            <ol class="wf-steps" id="wfSecureBootstrap"></ol>
+          </div>
+        </div>
+        <button class="analyze-btn wf-evidence-btn" data-agent="secure_architect">View live evidence</button>
+      </div>
+      <!-- /Secure Architect workflow view -->
+
+      <!-- Accountant workflow view -->
+      <div id="costView" class="workflow-view" style="display:none">
+        <div class="workflow-head">
+          <div class="workflow-eyebrow" style="color:#2ee6a6;">$ Accountant</div>
+          <h2>FinOps rightsizing agent</h2>
+          <p>How the cost-optimization loop actually executed, end to end.</p>
+        </div>
+        <div class="workflow-diagram" id="wfCostDiagram"></div>
+        <div class="workflow-meta">
+          <span class="wf-badge">Model · Amazon Nova 2 Lite (us.amazon.nova-2-lite-v1:0)</span>
+          <span class="wf-badge">Evidence · DynamoDB OmniOpsReports</span>
+        </div>
+        <div class="workflow-panels workflow-panels-single">
+          <div class="workflow-panel">
+            <div class="workflow-panel-title">Execution steps</div>
+            <ol class="wf-steps" id="wfCostSteps"></ol>
+          </div>
+        </div>
+        <p class="workflow-panel-note wf-caveat">The EC2 instance being resized is a controlled demo workload.</p>
+        <button class="analyze-btn wf-evidence-btn" data-agent="accountant">View live evidence</button>
+      </div>
+      <!-- /Accountant workflow view -->
+
+      <!-- Fire Fighter workflow view -->
+      <div id="drView" class="workflow-view" style="display:none">
+        <div class="workflow-head">
+          <div class="workflow-eyebrow" style="color:#ff5470;">🔥 Fire Fighter</div>
+          <h2>Low-cost disaster recovery architecture</h2>
+          <p>How the DR failover and recovery loop actually executed, end to end.</p>
+        </div>
+        <div class="workflow-diagram" id="wfDrDiagram"></div>
+        <div class="workflow-meta">
+          <span class="wf-badge">Model · Amazon Nova 2 Lite (us.amazon.nova-2-lite-v1:0)</span>
+          <span class="wf-badge">Database · DynamoDB Global Tables (us-east-1 → us-west-2)</span>
+        </div>
+        <div class="workflow-panels workflow-panels-single">
+          <div class="workflow-panel">
+            <div class="workflow-panel-title">Disaster recovery model</div>
+            <ol class="wf-steps" id="wfDrSteps"></ol>
+          </div>
+        </div>
+        <button class="analyze-btn wf-evidence-btn" data-agent="fire_fighter">View live evidence</button>
+      </div>
+      <!-- /Fire Fighter workflow view -->
+
+      <p class="footnote">
+        Live where backed by the OmniOps DynamoDB reports table (KPIs, trend, donut, recommendations, activity,
+        agent status). Environment counts reflect this prototype's single-account scope, not a discovered inventory.
+      </p>
+    </main>
+  </div>
+
+  <!-- Executive analysis modal -->
+  <div id="execModalOverlay" class="modal-overlay" style="display:none">
+    <div class="modal exec-modal">
+      <div class="modal-head">
+        <div>
+          <div class="modal-eyebrow">OmniOps — Multi-Agent Analysis</div>
+          <h2>Executive Insight</h2>
+        </div>
+        <button class="modal-close" id="execModalClose" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-insight" id="execInsightText">—</p>
+
+      <div class="demo-story">
+        <div class="demo-story-label">Demo story</div>
+        <div class="demo-story-path">
+          <span>Observe</span><span class="demo-arrow">→</span>
+          <span>Secure</span><span class="demo-arrow">→</span>
+          <span>Optimize</span><span class="demo-arrow">→</span>
+          <span>Recover</span><span class="demo-arrow">→</span>
+          <span>Explain</span>
+        </div>
+      </div>
+
+      <div class="exec-agent-list" id="execAgentList"></div>
+    </div>
+  </div>
+
+  <!-- Per-agent detail modal -->
+  <div id="agentModalOverlay" class="modal-overlay" style="display:none">
+    <div class="modal agent-modal">
+      <div class="modal-head">
+        <div class="modal-head-agent">
+          <span class="modal-agent-icon" id="agentModalIcon"></span>
+          <h2 id="agentModalTitle">—</h2>
+        </div>
+        <button class="modal-close" id="agentModalClose" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-label">Key finding</div>
+        <p class="modal-section-body" id="agentModalFinding">—</p>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-label">Recommended next step</div>
+        <p class="modal-section-body" id="agentModalNextStep">—</p>
+      </div>
+
+      <div class="metric-grid" id="agentModalMetrics"></div>
+
+      <div class="modal-actions">
+        <button class="modal-btn" id="agentModalRawToggle">View raw JSON evidence</button>
+        <button class="modal-btn modal-btn-accent" id="agentModalAskCopilot">Ask Copilot about this</button>
+      </div>
+      <pre class="modal-raw" id="agentModalRaw" style="display:none"></pre>
+    </div>
+  </div>
+
+  <!-- Live orchestrated analysis modal -->
+  <div id="liveAnalysisModalOverlay" class="modal-overlay" style="display:none">
+    <div class="modal live-modal">
+      <div class="modal-head">
+        <div>
+          <div class="modal-eyebrow">OmniOps — Autonomous Analysis</div>
+          <h2>Analyze All Agents</h2>
+        </div>
+        <button class="modal-close" id="liveModalClose" aria-label="Close">✕</button>
+      </div>
+
+      <div id="liveProgressSection">
+        <div class="progress-list" id="liveProgressList"></div>
+        <div class="progress-status" id="liveProgressStatus">STARTING…</div>
+      </div>
+
+      <div id="liveErrorSection" style="display:none">
+        <p class="live-error-text" id="liveErrorText">—</p>
+      </div>
+
+      <div id="liveResultsSection" style="display:none">
+        <div class="live-agent-summary" id="liveAgentSummary">— AGENTS SUCCEEDED</div>
+        <div class="live-agent-cards" id="liveAgentCards"></div>
+        <div class="live-insight-panel">
+          <div class="live-insight-head">
+            <span class="modal-section-label">AI executive insight</span>
+            <span class="risk-badge" id="liveRiskBadge">—</span>
+          </div>
+          <p class="modal-section-body" id="liveInsightText">—</p>
+
+          <div class="live-signal-row">
+            <div class="live-signal-cell live-signal-positive">
+              <div class="live-signal-label">Strongest signal</div>
+              <div class="live-signal-value" id="liveStrongestSignal">—</div>
+            </div>
+            <div class="live-signal-cell live-signal-negative">
+              <div class="live-signal-label">Primary concern</div>
+              <div class="live-signal-value" id="livePrimaryConcern">—</div>
+            </div>
+          </div>
+
+          <div class="modal-section-label" style="margin-top:12px;">Key findings</div>
+          <ul class="live-actions-list" id="liveKeyFindings"></ul>
+
+          <div class="modal-section-label" style="margin-top:12px;">Recommended actions</div>
+          <ul class="live-actions-list" id="liveRecommendedActions"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chatbot widget -->
+  <button id="chatToggleBtn" class="chat-toggle" aria-label="Open OmniOps assistant">💬</button>
+  <div id="chatPanel" class="chat-panel" style="display:none">
+    <div class="chat-header">
+      <div>
+        <div class="chat-title">OmniOps Assistant</div>
+        <div class="chat-subtitle">Read-only Bedrock operations copilot</div>
+      </div>
+      <button id="chatCloseBtn" class="chat-close" aria-label="Close">✕</button>
+    </div>
+    <div id="chatMessages" class="chat-messages"></div>
+    <form id="chatForm" class="chat-form">
+      <input id="chatInput" type="text" placeholder="Ask: what resources am I using?" autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
